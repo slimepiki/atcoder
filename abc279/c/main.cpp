@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -83,5 +81,42 @@ int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
 
+    int H, W;
+    cin >> H >> W;
+
+    string sw[H], tw[H];
+
+    rep(i, H) { cin >> sw[i]; }
+    rep(i, H) { cin >> tw[i]; }
+
+    string sh[W], th[W];
+
+    rep(i, W) { rep(j, H) sh[i] += sw[j][i]; }
+    rep(i, W) { rep(j, H) th[i] += tw[j][i]; }
+
+    unordered_map<string, int> mp;
+
+    rep(i, W) {
+        if (mp.count(sh[i]))
+            ++mp[sh[i]];
+        else
+            mp[sh[i]] = 1;
+    }
+
+    rep(i, W) {
+        if (!mp.count(th[i])) {
+            cout << "No" << endl;
+            return 0;
+        }
+
+        if (mp[th[i]] <= 0) {
+            cout << "No" << endl;
+            return 0;
+        }
+
+        --mp[th[i]];
+    }
+
+    cout << "Yes" << endl;
     return 0;
 }

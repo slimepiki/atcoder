@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -82,6 +80,38 @@ inline bool chmax(T& a, const T& b) {
 int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
+
+    int N, Q;
+    cin >> N;
+
+    vector<ii> het;
+    int h, t;
+    rep(i, N) {
+        cin >> h >> t;
+
+        het.push_back(make_pair(h, t));
+    }
+
+    sort(het.begin(), het.end(), [](auto x, auto y) { return x.first > y.first; });
+
+    vector<ii> thi;
+    t = 0;
+    rep(i, het.size()) {
+        auto val = het[i];
+        if (val.second >= t) {
+            t = val.second;
+            thi.push_back(make_pair(t, val.first));
+        }
+    }
+
+    cin >> Q;
+
+    rep(i, Q) {
+        cin >> t;
+        auto upitr = upper_bound(thi.begin(), thi.end(), make_pair(t, IINF));
+        debug(upitr->first, upitr->second);
+        cout << upitr->second << endl;
+    }
 
     return 0;
 }

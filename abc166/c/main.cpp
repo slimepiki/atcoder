@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -82,6 +80,29 @@ inline bool chmax(T& a, const T& b) {
 int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
+
+    size_t N, M;
+    cin >> N >> M;
+
+    int h[N];
+    bitset<100000> ng;
+
+    rep(i, N) { cin >> h[i]; }
+
+    vector<int> p[N];
+
+    int x, y;
+
+    rep(i, M) {
+        cin >> x >> y;
+        --x;
+        --y;
+
+        ng[x] = ng[x] | (h[x] <= h[y]);
+        ng[y] = ng[y] | (h[y] <= h[x]);
+    }
+
+    cout << N - ng.count() << endl;
 
     return 0;
 }

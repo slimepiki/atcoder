@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -82,6 +80,26 @@ inline bool chmax(T& a, const T& b) {
 int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
+
+    ll N, M;
+    cin >> N >> M;
+
+    ll a[N];
+    rep(i, N) cin >> a[i];
+    sort(a, a + N);
+
+    ll i = 0, sum = 0;
+    while (i < N && a[i] * (N - i) <= M - sum) {
+        sum += a[i];
+        ++i;
+    }
+
+    if (i == N) {
+        cout << "infinite" << endl;
+        return 0;
+    }
+
+    cout << (M - sum) / (N - i) << endl;
 
     return 0;
 }
