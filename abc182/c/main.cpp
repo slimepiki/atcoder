@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -82,6 +80,47 @@ inline bool chmax(T& a, const T& b) {
 int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
+
+    string s;
+    cin >> s;
+
+    int md[3]{}, x;
+
+    rep(i, s.size()) {
+        x = s[i] - '0';
+        ++md[x % 3];
+    }
+
+    int mdmd = (md[1] + md[2] * 2) % 3;
+    debug(md[0], md[1], md[2], mdmd);
+
+    if (mdmd == 0) {
+        cout << 0 << endl;
+        return 0;
+    }
+
+    if (md[0] == 0) {
+        if (md[1] == 0 && md[2] < 3) {
+            cout << -1 << endl;
+            return 0;
+        }
+        if (md[2] == 0 && md[1] < 3) {
+            cout << -1 << endl;
+            return 0;
+        }
+    }
+
+    if (mdmd == 1 && md[1] > 0) {
+        cout << 1 << endl;
+        return 0;
+    }
+
+    if (mdmd == 2 && md[2] > 0) {
+        cout << 1 << endl;
+        return 0;
+    }
+
+    cout << 2 << endl;
 
     return 0;
 }

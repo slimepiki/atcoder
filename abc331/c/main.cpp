@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -83,5 +81,41 @@ int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
 
+    int N;
+    cin >> N;
+
+    ll x, y;
+
+    pair<ll, ll> a[N];
+    pair<ll, ll> b[N];
+
+    rep(i, N) {
+        cin >> x;
+        a[i] = make_pair(i + 1, x);
+    }
+
+    sort(a, a + N, [](pair<ll, ll> x, pair<ll, ll> y) { return x.second > y.second; });
+
+    b[0].first = a[0].first;
+    b[0].second = 0;
+    int ren = 1;
+    rep(i, N - 1) {
+        b[i + 1].first = a[i + 1].first;
+        if (a[i].second > a[i + 1].second) {
+            b[i + 1].second = b[i].second + a[i].second * ren;
+            ren = 1;
+        } else {
+            ++ren;
+            b[i + 1].second = b[i].second;
+        }
+    }
+
+    sort(b, b + N, [](pair<ll, ll> x, pair<ll, ll> y) { return x.first < y.first; });
+
+    rep(i, N) {
+        if (i) cout << ' ';
+        cout << b[i].second;
+    }
+    cout << endl;
     return 0;
 }

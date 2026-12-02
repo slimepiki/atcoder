@@ -12,13 +12,11 @@ void debug_out(Head H, Tail... T) {
 }
 
 #ifdef __LOCAL
-#define debug(...)                                                      \
-    cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ \
-         << "]:",                                                       \
-        debug_out(__VA_ARGS__);                                         \
-    cerr << "\033[m";
+    #define debug(...)                                                                                       \
+        cerr << "\033[33m(line:" << __LINE__ << ") " << "[" << #__VA_ARGS__ << "]:", debug_out(__VA_ARGS__); \
+        cerr << "\033[m";
 #else
-#define debug(...)  //   :)
+    #define debug(...)  //   :)
 #endif
 #define _overload3(_1, _2, _3, name, ...) name
 #define _rep(i, n) repi(i, 0, n)
@@ -82,6 +80,34 @@ inline bool chmax(T& a, const T& b) {
 int main() {
     cin.tie(nullptr);
     ios_base::sync_with_stdio(false);
+
+    int N, M;
+    cin >> N >> M;
+    int a[N];
+
+    rep(i, N) { cin >> a[i]; }
+
+    ii b[N * 2];
+
+    rep(i, N) {
+        b[i * 2] = make_pair(max(0, a[i] - (M - 1)), 1);
+        b[i * 2 + 1] = make_pair(a[i] + 1, -1);
+    }
+
+    sort(b, b + N * 2, [](ii x, ii y) { return x.first < y.first; });
+
+    ll ans = 0, temp = 0;
+
+    rep(i, N * 2) {
+        while ((i < N * 2 - 1) && b[i].first == b[i + 1].first) {
+            temp += b[i].second;
+            ++i;
+        }
+        temp += b[i].second;
+        chmax(ans, temp);
+    }
+
+    cout << ans << endl;
 
     return 0;
 }
